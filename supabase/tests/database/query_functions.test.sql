@@ -3,7 +3,7 @@
 -- The full-data figures are checked against pandas separately in notebooks/02_check_numbers.ipynb.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(27);
 
 -- Date windows -----------------------------------------------------------------------------
 
@@ -144,6 +144,30 @@ select is((select area_id from public.resolve_area('الخليج التجاري'
   'Arabic input finds Business Bay');
 select is((select area_id from public.resolve_area('Jumeirah Village Triangle', null, 1, false)), 442,
   'Jumeirah Village Triangle resolves to Al Barsha South Fifth');
+
+-- The filter written into each function -------------------------------------------------------
+-- price_trend, area_summary and compare_periods repeat filtered_sales' filter inline (see
+-- migration 20261210000005), so each copy is checked against it with every argument in use.
+
+select is(
+  (select sum(sales) from public.price_trend(
+     (select array_agg(area_id) from busiest), '2024-01-01', '2025-06-30', 'quarter', 'Unit', 1, true)),
+  (select count(*)::numeric from public.filtered_sales(
+     (select array_agg(area_id) from busiest), '2024-01-01', '2025-06-30', 'Unit', 1, true)),
+  'price_trend counts the same sales as filtered_sales');
+
+select is(
+  (select sum(sales) from public.area_summary(null, '2025-03-01', null, 'Villa', null, false)),
+  (select count(*)::numeric from public.filtered_sales(null, '2025-03-01', null, 'Villa', null, false)),
+  'area_summary counts the same sales as filtered_sales');
+
+select is(
+  (select array[a_sales, b_sales] from public.compare_periods(
+     '2024-01-01', '2024-06-30', '2025-01-01', '2025-06-30', null, 'Unit', 2, null)),
+  array[
+    (select count(*) from public.filtered_sales(null, '2024-01-01', '2024-06-30', 'Unit', 2, null)),
+    (select count(*) from public.filtered_sales(null, '2025-01-01', '2025-06-30', 'Unit', 2, null))],
+  'compare_periods counts the same sales as filtered_sales in both windows');
 
 select * from finish();
 rollback;
