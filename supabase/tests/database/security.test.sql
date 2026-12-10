@@ -6,9 +6,9 @@ select plan(6);
 select ok(
   (select bool_and(c.relrowsecurity) from pg_class c
    where c.relnamespace = 'public'::regnamespace
-     and c.relname in ('areas', 'area_names', 'sales', 'dataset_meta')
-   having count(*) = 4),
-  'row level security is on for all four tables'
+     and c.relname in ('areas', 'area_names', 'area_aliases', 'sales', 'dataset_meta')
+   having count(*) = 5),
+  'row level security is on for all five tables'
 );
 
 select is_empty(
