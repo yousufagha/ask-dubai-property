@@ -63,12 +63,14 @@ Pages serves those, and a free Supabase project holds the data. This is how the 
 1. Fork this repo. Free GitHub accounts publish Pages only from public repos, and a fork of a
    public repo is public.
 2. Load the full dataset locally, as above.
-3. Create a Supabase project and put the schema in it. `projects create` asks you to choose a
-   database password; keep it in your password manager. None of the steps here need it.
+3. Create a Supabase project and put the schema in it. A new Supabase account has no
+   organisation, so `orgs create` makes one and prints its id. `projects create` asks you to
+   choose a database password; keep it in your password manager. None of the steps here need it.
 
    ```bash
    npx supabase login
-   npx supabase projects create ask-dubai-property --region ap-south-1
+   npx supabase orgs create "<your name>"
+   npx supabase projects create ask-dubai-property --org-id <your org id> --region ap-south-1
    npx supabase link --project-ref <your project ref>
    npx supabase db push --remote
    ```
@@ -94,7 +96,8 @@ Pages serves those, and a free Supabase project holds the data. This is how the 
    that starts `sb_publishable_`. It ends up in the page's JavaScript, which is safe because row
    level security lets it read and nothing else. Never use the secret key here.
 6. In the repo's Settings, under Pages, set the source to "GitHub Actions". Then run the
-   "Deploy to GitHub Pages" workflow from the Actions tab, or push to `main`. The site appears
+   "Deploy to GitHub Pages" workflow from the Actions tab, or push to `main`. If the Actions tab
+   asks you to enable workflows in your fork, do that first. The site appears
    at `https://<your GitHub username>.github.io/ask-dubai-property/`.
 
 Free Supabase projects pause after a week without database activity, and a paused project
