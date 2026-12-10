@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { TrendMeasure } from "@/lib/answer";
 import { bucketEnd, bucketName, fmtAed, fmtCount, fmtDate } from "@/lib/format";
+import { niceStep, tickLabel } from "@/lib/scale";
 import type { Bucket, TrendRow } from "@/lib/types";
 
 const HEIGHT = 260;
@@ -16,20 +17,6 @@ const TITLES: Record<TrendMeasure, string> = {
   sales: "Number of sales",
 };
 
-/** Round step for about `count` ticks: 1, 2 or 5 times a power of ten. */
-function niceStep(span: number, count: number): number {
-  const raw = span / count;
-  const power = 10 ** Math.floor(Math.log10(raw));
-  return ([1, 2, 5, 10].find((m) => m * power >= raw) ?? 10) * power;
-}
-
-/** Axis labels: in full under 10,000, compact above. */
-function tickLabel(v: number): string {
-  if (v >= 1_000_000) return `${Number((v / 1_000_000).toFixed(2))}M`;
-  if (v >= 10_000) return `${Number((v / 1000).toFixed(1))}K`;
-  return fmtCount(v);
-}
-
 function valueText(v: number, measure: TrendMeasure): string {
   return measure === "sales" ? `${fmtCount(v)} sales` : fmtAed(v);
 }
@@ -37,7 +24,8 @@ function valueText(v: number, measure: TrendMeasure): string {
 export function TrendChart(props: { rows: TrendRow[]; bucket: Bucket; measure: TrendMeasure; to: string }) {
   const { rows, bucket, measure, to } = props;
   const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(720);
+  // Start at the minimum so a first render never widens the page on a phone; the observer sizes it up.
+  const [width, setWidth] = useState(280);
   const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
