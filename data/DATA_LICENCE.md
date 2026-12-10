@@ -4,6 +4,9 @@
 **Real Estate Transactions** open dataset, published on data.dubai:
 https://data.dubai/en/l/470061
 
+`supabase/seed.sql` holds the same sample plus the DLD area names and the master project names
+derived from that dataset.
+
 It is shared under the same **Dubai Open Data Licence** as the original, as clause 3.3 of that
 licence requires for adapted material. The licence is linked from the data.dubai terms and
 conditions (checked 10 Dec 2026).

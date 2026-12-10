@@ -27,5 +27,5 @@ run_psql -c "\copy public.sales (transaction_id, sale_date, area_id, procedure, 
   < data/clean/sales.csv
 run_psql -c "\copy public.dataset_meta (key, value) from stdin with (format csv, header true)" \
   < data/clean/dataset_meta.csv
-run_psql -c "analyze"
+run_psql -c "analyze public.areas, public.area_names, public.sales, public.dataset_meta"
 run_psql -A -t -c "select format('Loaded %s sales, %s areas, %s area names', (select count(*) from public.sales), (select count(*) from public.areas), (select count(*) from public.area_names))"
