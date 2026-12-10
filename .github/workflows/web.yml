@@ -1,0 +1,31 @@
+name: Web app
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      # Unit tests, including the 20 test questions in eval/cases.json.
+      - run: npm test
+      # Also type-checks. No Supabase keys are needed to build: the page reads them in the browser.
+      - run: npm run build
