@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+data/raw/
+data/clean/*.csv
+!data/clean/fixture_*.csv
+supabase/.temp/
+supabase/.branches/
+.env
+.env.*
+supabase/functions/.env
+.ipynb_checkpoints/
+.DS_Store
