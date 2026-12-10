@@ -83,7 +83,7 @@ A suggestion box needs more than whole names, so `search_areas` adds a short lis
 abbreviations (JVC, JVT, DSO, DIFC) and matching on the first letters of a name, then falls
 back to the text search above for typos. On the same 40 inputs it lists the right area for all
 40, first for 39. The exception is "palm", which lists Palm Deira, the busier area, above Palm
-Jumeirah.
+Jumeirah. See `notebooks/04_search_areas.ipynb`.
 
 `gte-small` is English only, and the docs don't say what to do for other languages. That gap is
 logged in `docs/friction-log.md`.

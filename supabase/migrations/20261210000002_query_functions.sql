@@ -1,5 +1,5 @@
--- Ask Dubai Property: the fixed set of query functions the model may call.
--- The model never writes SQL. It picks one of these functions and fills in its arguments.
+-- Ask Dubai Property: the fixed set of query functions the app calls.
+-- No SQL is written at run time. The question builder picks one of these functions and fills in its arguments.
 --
 -- Conventions
 --   * Date windows are inclusive at both ends. p_to defaults to the last date in the data.
