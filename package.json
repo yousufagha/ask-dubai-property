@@ -1,15 +1,13 @@
 {
   "name": "ask-dubai-property",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Questions about Dubai residential property sales, answered from Dubai Land Department open data with Supabase.",
+  "license": "MIT",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "db:start": "supabase db start",
+    "test": "supabase test db",
+    "seed:build": "python3 scripts/build_seed.py"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "supabase": "^3.5.0"
   }
