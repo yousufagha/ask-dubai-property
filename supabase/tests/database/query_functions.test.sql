@@ -3,7 +3,7 @@
 -- The full-data figures are checked against pandas separately in notebooks/02_check_numbers.ipynb.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(27);
+select plan(32);
 
 -- Date windows -----------------------------------------------------------------------------
 
@@ -168,6 +168,59 @@ select is(
     (select count(*) from public.filtered_sales(null, '2024-01-01', '2024-06-30', 'Unit', 2, null)),
     (select count(*) from public.filtered_sales(null, '2025-01-01', '2025-06-30', 'Unit', 2, null))],
   'compare_periods counts the same sales as filtered_sales in both windows');
+
+-- One aggregate per group ---------------------------------------------------------------------
+-- Migration 20261210000006 takes each bucket's (price_trend) or area's (area_summary) medians
+-- separately. Each case is checked against a plain group by over filtered_sales, including
+-- buckets cut short by the window.
+
+select results_eq(
+  $$ select * from public.price_trend(p_bucket => 'quarter', p_off_plan => true) $$,
+  $$ select date_trunc('quarter', sale_date)::date, count(*),
+            round(percentile_cont(0.5) within group (order by price_aed)::numeric, 2),
+            round(percentile_cont(0.5) within group (order by price_per_sqm)::numeric, 2),
+            round((percentile_cont(0.5) within group (order by price_per_sqm) * 0.09290304)::numeric, 2)
+     from public.filtered_sales(null, null, null, null, null, true)
+     group by 1 order by 1 $$,
+  'price_trend matches a plain group by: every quarter, off-plan');
+
+select results_eq(
+  $$ select * from public.price_trend(
+       (select array_agg(area_id) from busiest), '2024-03-15', '2025-02-10', 'month', 'Unit', 1, null) $$,
+  $$ select date_trunc('month', sale_date)::date, count(*),
+            round(percentile_cont(0.5) within group (order by price_aed)::numeric, 2),
+            round(percentile_cont(0.5) within group (order by price_per_sqm)::numeric, 2),
+            round((percentile_cont(0.5) within group (order by price_per_sqm) * 0.09290304)::numeric, 2)
+     from public.filtered_sales((select array_agg(area_id) from busiest), '2024-03-15', '2025-02-10', 'Unit', 1, null)
+     group by 1 order by 1 $$,
+  'price_trend matches a plain group by: months from mid-month to mid-month, with filters');
+
+select results_eq(
+  $$ select * from public.price_trend(p_bucket => 'year') $$,
+  $$ select date_trunc('year', sale_date)::date, count(*),
+            round(percentile_cont(0.5) within group (order by price_aed)::numeric, 2),
+            round(percentile_cont(0.5) within group (order by price_per_sqm)::numeric, 2),
+            round((percentile_cont(0.5) within group (order by price_per_sqm) * 0.09290304)::numeric, 2)
+     from public.filtered_sales(null, null, null, null, null, null)
+     group by 1 order by 1 $$,
+  'price_trend matches a plain group by: every year');
+
+select throws_ok(
+  $$ select * from public.price_trend(p_bucket => null) $$,
+  'P0001', 'p_bucket must be month, quarter or year, not <NULL>',
+  'price_trend rejects a null bucket');
+
+select results_eq(
+  $$ select area_id, sales, median_price_aed, median_price_per_sqm, median_price_per_sqft, off_plan_share
+     from public.area_summary(null, '2025-01-01', '2025-12-31') $$,
+  $$ select area_id, count(*),
+            round(percentile_cont(0.5) within group (order by price_aed)::numeric, 2),
+            round(percentile_cont(0.5) within group (order by price_per_sqm)::numeric, 2),
+            round((percentile_cont(0.5) within group (order by price_per_sqm) * 0.09290304)::numeric, 2),
+            round(avg(is_off_plan::int), 4)
+     from public.filtered_sales(null, '2025-01-01', '2025-12-31', null, null, null)
+     group by area_id order by count(*) desc, area_id $$,
+  'area_summary matches a plain group by for every area in 2025');
 
 select * from finish();
 rollback;
