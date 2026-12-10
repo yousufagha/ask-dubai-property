@@ -1,0 +1,41 @@
+category,input,expected,text_only,hybrid,hybrid_top3,hybrid_answer,matched_on,text_answer,text_score,text_margin
+official_en,Business Bay,526,True,True,True,Business Bay,Business Bay,Business Bay,0.07843,0.0592
+official_en,Palm Jumeirah,410,True,True,True,Palm Jumeirah,Palm Jumeirah,Palm Jumeirah,0.07843,0.0592
+official_en,Marsa Dubai,330,True,True,True,Marsa Dubai,Marsa Dubai,Marsa Dubai,0.07843,0.05956
+official_en,Al Barsha South Fourth,441,True,True,True,Al Barsha South Fourth,Al Barsha South Fourth,Al Barsha South Fourth,0.07843,0.0592
+official_en,Burj Khalifa,390,True,True,True,Burj Khalifa,Burj Khalifa,Burj Khalifa,0.07843,0.07843
+everyday_en,Jumeirah Village Circle,441,True,True,True,Al Barsha South Fourth,Jumeirah Village Circle,Al Barsha South Fourth,0.07843,0.0592
+everyday_en,Dubai Marina,330,True,True,True,Marsa Dubai,Dubai Marina,Marsa Dubai,0.07843,0.05956
+everyday_en,Downtown Dubai,390,True,True,True,Burj Khalifa,DownTown Dubai,Burj Khalifa,0.07843,0.0592
+everyday_en,Dubai Hills Estate,482,True,True,True,Hadaeq Sheikh Mohammed Bin Rashid,Dubai Hills Estate,Hadaeq Sheikh Mohammed Bin Rashid,0.07843,0.07843
+everyday_en,Dubai Creek Harbour,447,True,True,True,Al Khairan First,Dubai Creek Harbour,Al Khairan First,0.07843,0.0592
+everyday_en,Arjan,409,True,True,True,Al Barshaa South Third,Arjan,Al Barshaa South Third,0.07843,0.0592
+everyday_en,Motor City,444,True,True,True,Al Hebiah First,Motor City,Al Hebiah First,0.07843,0.0592
+everyday_en,Silicon Oasis,484,True,True,True,Nadd Hessa,Silicon Oasis,Nadd Hessa,0.07843,0.07843
+typo_en,Busines Bay,526,True,True,True,Business Bay,Business Bay,Business Bay,0.01961,0.0003799999999999984
+typo_en,Dubai Marena,330,True,True,True,Marsa Dubai,Dubai Marina,Marsa Dubai,0.01961,0.0007399999999999976
+typo_en,Jumeira Village Circle,441,True,True,True,Al Barsha South Fourth,Jumeirah Village Circle,Al Barsha South Fourth,0.01961,0.0003799999999999984
+typo_en,Palm Jumierah,410,True,True,True,Palm Jumeirah,Palm Jumeirah,Palm Jumeirah,0.01961,0.0003799999999999984
+typo_en,Downton Dubai,390,True,True,True,Burj Khalifa,DownTown Dubai,Burj Khalifa,0.01961,0.0003799999999999984
+typo_en,Dubai Hils Estate,482,True,True,True,Hadaeq Sheikh Mohammed Bin Rashid,Dubai Hills Estate,Hadaeq Sheikh Mohammed Bin Rashid,0.01961,0.01961
+typo_en,Damac Hils,523,True,True,True,Al Hebiah Third,DAMAC HILLS,Al Hebiah Third,0.01961,0.0003799999999999984
+typo_en,Jumeirah Village Triangel,442,True,True,True,Al Barsha South Fifth,Jumeirah Village Triangle,Al Barsha South Fifth,0.01961,0.0003799999999999984
+partial_en,marina,330,True,True,True,Marsa Dubai,Dubai Marina,Marsa Dubai,0.03922,0.03922
+partial_en,business bay,526,True,True,True,Business Bay,Business Bay,Business Bay,0.07843,0.0592
+partial_en,palm,410,True,False,True,Palm Deira,Palm Deira,Palm Jumeirah,0.03884,0.0003599999999999992
+partial_en,dubai hills,482,True,True,True,Hadaeq Sheikh Mohammed Bin Rashid,Dubai Hills Estate,Hadaeq Sheikh Mohammed Bin Rashid,0.03775,0.02136
+partial_en,downtown,390,True,True,True,Burj Khalifa,DownTown Dubai,Burj Khalifa,0.03922,0.019989999999999997
+official_ar,الخليج التجاري,526,True,True,True,Business Bay,الخليج التجاري,Business Bay,0.07843,0.07843
+official_ar,مرسى دبي,330,True,True,True,Marsa Dubai,مرسى دبي,Marsa Dubai,0.07843,0.05956
+official_ar,نخلة جميرا,410,True,True,True,Palm Jumeirah,نخلة جميرا,Palm Jumeirah,0.07843,0.0592
+official_ar,برج خليفة,390,True,True,True,Burj Khalifa,برج خليفة,Burj Khalifa,0.07843,0.07843
+official_ar,البرشاء جنوب الرابعة,441,True,True,True,Al Barsha South Fourth,البرشاء جنوب الرابعة,Al Barsha South Fourth,0.07843,0.0592
+everyday_ar,دبي مارينا,330,True,True,True,Marsa Dubai,دبي مارينا,Marsa Dubai,0.07843,0.07843
+everyday_ar,قرية جميرا الدائرية,441,True,True,True,Al Barsha South Fourth,قرية جميرا الدائرية,Al Barsha South Fourth,0.07843,0.0592
+everyday_ar,داون تاون دبي,390,True,True,True,Burj Khalifa,داون تاون دبي,Burj Khalifa,0.07843,0.07843
+everyday_ar,دبي هيلز,482,True,True,True,Hadaeq Sheikh Mohammed Bin Rashid,دبي هيلز استيت,Hadaeq Sheikh Mohammed Bin Rashid,0.03922,0.019989999999999997
+everyday_ar,دبي هاربر,330,True,True,True,Marsa Dubai,دبي هاربر,Marsa Dubai,0.07843,0.07843
+abbreviation,JVC,441,False,False,False,Marsa Dubai,Jumeriah Beach Residence  - JBR,(no match),0.0,0.0
+abbreviation,JVT,442,False,False,False,Marsa Dubai,Jumeriah Beach Residence  - JBR,(no match),0.0,0.0
+abbreviation,JBR,330,True,True,True,Marsa Dubai,Jumeriah Beach Residence  - JBR,Marsa Dubai,0.01961,0.01961
+abbreviation,DSO,484,False,True,True,Nadd Hessa,Nadd Hessa,(no match),0.0,0.0
