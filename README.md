@@ -154,7 +154,7 @@ The app uses no paid AI model. Questions are put together in a guided form inste
 parsed from free text, so every figure comes straight from SQL and the app can show the exact
 call it made.
 
-Hosting it taught me five things.
+Hosting it taught me six things.
 
 - Next.js 16 can't build a static export with Cache Components or Partial Prefetching turned
   on, so both are off in `web/next.config.ts`. Nothing here used them.
@@ -176,8 +176,17 @@ Hosting it taught me five things.
   to a temp file. On the hosted project, the same query took 1.2 s through the function and
   0.8 s with the filter written in, so migration `20261210000005` writes it into each query
   function, and pgTAP tests check each copy. Inside a function the planner can't see the
-  arguments, so `area_summary` also groups before it joins: joined first, the planner guessed
+  arguments, so `area_summary` also grouped before it joined: joined first, the planner guessed
   9 matching sales and compared every sale with every area.
+- Even then, a burst of my own test traffic made every call time out for about 15 seconds,
+  including calls that normally take 0.4 s. I didn't observe the cause directly. Postgres's own
+  counters showed one load of the page writing 31 MiB of temp files on the hosted project,
+  because the free plan gives each sort about 2 MB of `work_mem` and the medians sorted hundreds
+  of thousands of sales. Supabase's docs say the free plan's disk can burst to 261 MB/s but has
+  a 5 MB/s baseline once the burst budget is spent, which would explain a stall like that.
+  Migration `20261210000006` takes the medians one quarter or one area at a time, each reading
+  a covering index, so the page's chart calls now write no temp files and run 26% to 52% faster
+  locally.
 
 ## Layout
 
