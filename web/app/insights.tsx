@@ -18,20 +18,41 @@ import {
   topAreasCall,
   topAreasFinding,
 } from "@/lib/insights";
+import { limiter } from "@/lib/limit";
 import { supabase } from "@/lib/supabase";
 import type { Call, TopRow, TrendRow } from "@/lib/types";
 import { Legend, QuarterBars, QuarterLines, RankBars } from "./insight-charts";
 
-type Fetched<T> = { rows: T; ms: number } | { error: string };
+type Fetched<T> = { rows: T; ms: number[] } | { error: string };
 
-/** Sends the calls together and keeps the rows in the same order. */
+// On the free plan's small shared CPU some of these medians take over a second, and several at
+// once can pass the anon role's 3 s statement timeout. So the charts send at most two calls at a
+// time, in page order, and try a call once more if it timed out.
+const twoAtATime = limiter(2);
+const STATEMENT_TIMEOUT = "57014";
+
+/** One call, timed from when it is sent, not from when it joined the queue. */
+async function timedRpc(c: Call) {
+  let ms = 0;
+  const attempt = () =>
+    twoAtATime(async () => {
+      const started = performance.now();
+      const result = await supabase!.rpc(c.fn, c.args);
+      ms += performance.now() - started;
+      return result;
+    });
+  let result = await attempt();
+  if (result.error?.code === STATEMENT_TIMEOUT) result = await attempt();
+  return { result, ms: Math.round(ms) };
+}
+
+/** Sends a chart's calls and keeps the rows in the same order. */
 async function run<T>(calls: Call[]): Promise<Fetched<T[]>> {
   if (!supabase) return { error: "Supabase isn't configured." };
-  const started = performance.now();
-  const results = await Promise.all(calls.map((c) => supabase!.rpc(c.fn, c.args)));
-  const failed = results.find((r) => r.error);
-  if (failed?.error) return { error: failed.error.message };
-  return { rows: results.map((r) => r.data as T), ms: Math.round(performance.now() - started) };
+  const done = await Promise.all(calls.map(timedRpc));
+  const failed = done.find((d) => d.result.error);
+  if (failed?.result.error) return { error: failed.result.error.message };
+  return { rows: done.map((d) => d.result.data as T), ms: done.map((d) => d.ms) };
 }
 
 function useCalls<T>(calls: Call[] | null): Fetched<T[]> | null {
@@ -59,7 +80,7 @@ function Finding(props: {
   calls: Call[];
   /** What to call each call's result in the code shown. */
   names: string[];
-  ms: number;
+  ms: number[];
   table: Table;
   children: React.ReactNode;
   note?: string;
@@ -86,7 +107,8 @@ function Finding(props: {
             <code className="font-mono">{callsSnippet(calls, names)}</code>
           </pre>
           <p className="text-muted">
-            {calls.length === 1 ? "One call" : `${calls.length} calls`} to Supabase, answered in {fmtCount(ms)} ms.
+            {ms.length === 1 ? "One call" : `${ms.length} calls`} to Supabase, answered in{" "}
+            {ms.map((m) => `${fmtCount(m)} ms`).join(" and ")}.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
