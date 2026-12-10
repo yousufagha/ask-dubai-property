@@ -154,7 +154,7 @@ The app uses no paid AI model. Questions are put together in a guided form inste
 parsed from free text, so every figure comes straight from SQL and the app can show the exact
 call it made.
 
-Hosting it taught me three things.
+Hosting it taught me five things.
 
 - Next.js 16 can't build a static export with Cache Components or Partial Prefetching turned
   on, so both are off in `web/next.config.ts`. Nothing here used them.
@@ -165,6 +165,19 @@ Hosting it taught me three things.
 - With the publishable key, an insert into `sales` comes back 401 from row level security, and
   a delete on `areas` matches no rows. That's the check that matters before a key goes into
   public JavaScript.
+- The live charts first failed with "canceling statement due to statement timeout". The `anon`
+  role has a 3 s statement timeout, and the page sent seven calls at once to the free plan's
+  small shared CPU, where the slowest took 2.4 to 2.9 s. The charts now send two calls at a time
+  and try a timed-out call once more (`web/lib/limit.ts`). In five loads against the hosted
+  project, every chart drew.
+- That slowest call was slow for a reason worth knowing. Postgres never inlines a function that
+  has a SET clause, and the security advisor rightly wants `set search_path` on every function.
+  So the shared filter, `filtered_sales()`, ran as a separate step that wrote every matching row
+  to a temp file. On the hosted project, the same query took 1.2 s through the function and
+  0.8 s with the filter written in, so migration `20261210000005` writes it into each query
+  function, and pgTAP tests check each copy. Inside a function the planner can't see the
+  arguments, so `area_summary` also groups before it joins: joined first, the planner guessed
+  9 matching sales and compared every sale with every area.
 
 ## Layout
 
