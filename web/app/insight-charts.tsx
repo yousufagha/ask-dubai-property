@@ -293,7 +293,7 @@ export type RankRow = { key: number; label: string; value: number; valueText: st
 export function RankBars({ groups, sideBySide }: { groups: { title?: string; rows: RankRow[] }[]; sideBySide?: boolean }) {
   const max = Math.max(...groups.flatMap((g) => g.rows.map((r) => r.value)));
   return (
-    <div className={sideBySide ? "grid gap-x-14 gap-y-5 md:grid-cols-2" : "space-y-5"}>
+    <div className={sideBySide ? "grid gap-x-14 gap-y-5 lg:grid-cols-2" : "space-y-5"}>
       {groups.map((g, gi) => (
         <div key={g.title ?? gi}>
           {g.title && <p className="mb-2 text-sm text-muted">{g.title}</p>}
