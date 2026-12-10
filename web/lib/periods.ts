@@ -1,4 +1,4 @@
-import { periodLabel, toDate, toIso } from "./format";
+import { toDate, toIso } from "./format";
 import type { Period } from "./types";
 
 export const FIRST_YEAR = 2023;
@@ -28,10 +28,10 @@ function fullYear(y: number): Period {
 export function periodOptions(dataThrough: string): PeriodOption[] {
   const year = toDate(dataThrough).getUTCFullYear();
   const ytd = { from: `${year}-01-01`, to: dataThrough };
-  const options: PeriodOption[] = [{ id: "ytd", label: `This year so far (${periodLabel(ytd)})`, period: ytd }];
-  for (let y = year - 1; y >= FIRST_YEAR; y--) options.push({ id: `y${y}`, label: String(y), period: fullYear(y) });
+  const options: PeriodOption[] = [{ id: "ytd", label: "this year so far", period: ytd }];
+  for (let y = year - 1; y >= FIRST_YEAR; y--) options.push({ id: `y${y}`, label: `in ${y}`, period: fullYear(y) });
   const last12 = { from: addDays(shiftYears(dataThrough, -1), 1), to: dataThrough };
-  options.push({ id: "last12", label: `Last 12 months (${periodLabel(last12)})`, period: last12 });
+  options.push({ id: "last12", label: "in the last 12 months", period: last12 });
   return options;
 }
 
@@ -40,9 +40,9 @@ export function trendOptions(dataThrough: string): PeriodOption[] {
   const year = toDate(dataThrough).getUTCFullYear();
   const options: PeriodOption[] = [];
   for (let y = FIRST_YEAR; y <= year; y++) {
-    options.push({ id: `since${y}`, label: `Since ${y}`, period: { from: `${y}-01-01`, to: dataThrough } });
+    options.push({ id: `since${y}`, label: `since ${y}`, period: { from: `${y}-01-01`, to: dataThrough } });
   }
-  for (let y = year - 1; y >= FIRST_YEAR; y--) options.push({ id: `y${y}`, label: String(y), period: fullYear(y) });
+  for (let y = year - 1; y >= FIRST_YEAR; y--) options.push({ id: `y${y}`, label: `during ${y}`, period: fullYear(y) });
   return options;
 }
 
@@ -52,7 +52,7 @@ export function compareOptions(dataThrough: string): CompareOption[] {
   const options: CompareOption[] = [
     {
       id: "ytd",
-      label: "This year so far against the same dates last year",
+      label: "this year so far, against the same dates last year",
       a: { from: `${year - 1}-01-01`, to: shiftYears(dataThrough, -1) },
       b: { from: `${year}-01-01`, to: dataThrough },
     },
@@ -60,18 +60,18 @@ export function compareOptions(dataThrough: string): CompareOption[] {
   if (dataThrough >= `${year}-06-30`) {
     options.push({
       id: "h1",
-      label: `First half of ${year} against first half of ${year - 1}`,
+      label: `in the first half of ${year}, against the first half of ${year - 1}`,
       a: { from: `${year - 1}-01-01`, to: `${year - 1}-06-30` },
       b: { from: `${year}-01-01`, to: `${year}-06-30` },
     });
   }
   for (let y = year - 1; y > FIRST_YEAR; y--) {
-    options.push({ id: `y${y}`, label: `${y} against ${y - 1}`, a: fullYear(y - 1), b: fullYear(y) });
+    options.push({ id: `y${y}`, label: `in ${y}, against ${y - 1}`, a: fullYear(y - 1), b: fullYear(y) });
   }
   const bFrom = addDays(shiftYears(dataThrough, -1), 1);
   options.push({
     id: "last12",
-    label: "Last 12 months against the 12 months before",
+    label: "in the last 12 months, against the 12 months before",
     a: { from: shiftYears(bFrom, -1), to: addDays(bFrom, -1) },
     b: { from: bFrom, to: dataThrough },
   });

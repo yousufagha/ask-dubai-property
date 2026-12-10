@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { answerCompare, answerSnapshot, subject } from "./answer";
+import { callSnippet } from "./calls";
 import { bucketEnd, cleanName, fmtChange } from "./format";
 import { compareOptions, periodOptions } from "./periods";
 import type { AreaPick, CompareRow } from "./types";
@@ -110,6 +111,21 @@ describe("answers when there is little or no data", () => {
     );
     expect(a.text).toBe(
       "There were 3 sales of homes in Business Bay in 2025, against 0 in 2024, so prices can't be compared.",
+    );
+  });
+});
+
+describe("the code shown on the page", () => {
+  it("reads like code a developer would write", () => {
+    const code = callSnippet({ fn: "area_summary", args: { p_area_ids: [330, 441], p_from: "2026-01-01", p_off_plan: true } });
+    expect(code).toBe(
+      [
+        'const { data, error } = await supabase.rpc("area_summary", {',
+        "  p_area_ids: [330, 441],",
+        '  p_from: "2026-01-01",',
+        "  p_off_plan: true,",
+        "});",
+      ].join("\n"),
     );
   });
 });

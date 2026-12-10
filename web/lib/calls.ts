@@ -55,7 +55,8 @@ export function buildCall(q: Question): Call {
   }
 }
 
-/** The supabase-js line a developer would write to make the same call. */
+/** The supabase-js code a developer would write to make the same call. */
 export function callSnippet(call: Call): string {
-  return `const { data, error } = await supabase.rpc("${call.fn}", ${JSON.stringify(call.args, null, 2)});`;
+  const lines = Object.entries(call.args).map(([k, v]) => `  ${k}: ${JSON.stringify(v).replaceAll(",", ", ")},`);
+  return `const { data, error } = await supabase.rpc("${call.fn}", {\n${lines.join("\n")}\n});`;
 }
