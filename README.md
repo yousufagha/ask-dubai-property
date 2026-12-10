@@ -158,9 +158,10 @@ Hosting it taught me three things.
 
 - Next.js 16 can't build a static export with Cache Components or Partial Prefetching turned
   on, so both are off in `web/next.config.ts`. Nothing here used them.
-- `supabase db query --remote` runs SQL on the hosted project with just your CLI login, but it
-  refused a 6 MB request (HTTP 413) and took a 2 MB one. `load_hosted_data.sh` sends the
-  558,006 sales 6,600 at a time for that reason.
+- `supabase db query --remote` runs SQL on the hosted project with just your CLI login, but
+  each request has to stay under 3 MiB. Above that it returns HTTP 413, and in the last 110
+  bytes below it, HTTP 500 with "Request body is too large". `load_hosted_data.sh` sends the
+  558,006 sales 6,600 at a time, which keeps the largest request under 2 MB.
 - With the publishable key, an insert into `sales` comes back 401 from row level security, and
   a delete on `areas` matches no rows. That's the check that matters before a key goes into
   public JavaScript.
