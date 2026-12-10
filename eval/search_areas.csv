@@ -1,0 +1,41 @@
+category,input,expected,first,first_name,listed,first_right,listed_right
+official_en,Business Bay,526,526,Business Bay,526 332,True,True
+official_en,Palm Jumeirah,410,410,Palm Jumeirah,410 350 317 318 375,True,True
+official_en,Marsa Dubai,330,330,Marsa Dubai,330 333 482 390,True,True
+official_en,Al Barsha South Fourth,441,441,Al Barsha South Fourth,441 442 415 409 414,True,True
+official_en,Burj Khalifa,390,390,Burj Khalifa,390,True,True
+everyday_en,Jumeirah Village Circle,441,441,Jumeirah Village Circle,441 442 266 410 350,True,True
+everyday_en,Dubai Marina,330,330,Dubai Marina,330 333 482 390,True,True
+everyday_en,Downtown Dubai,390,390,DownTown Dubai,390 330,True,True
+everyday_en,Dubai Hills Estate,482,482,Dubai Hills Estate,482,True,True
+everyday_en,Dubai Creek Harbour,447,447,Dubai Creek Harbour,447 330,True,True
+everyday_en,Arjan,409,409,Arjan,409 445,True,True
+everyday_en,Motor City,444,444,Motor City,444 364 462,True,True
+everyday_en,Silicon Oasis,484,484,Silicon Oasis,484,True,True
+typo_en,Busines Bay,526,526,Business Bay,526 332,True,True
+typo_en,Dubai Marena,330,330,Dubai Marina,330 333 482 390,True,True
+typo_en,Jumeira Village Circle,441,441,Jumeirah Village Circle,441 442,True,True
+typo_en,Palm Jumierah,410,410,Palm Jumeirah,410 350,True,True
+typo_en,Downton Dubai,390,390,DownTown Dubai,390 330,True,True
+typo_en,Dubai Hils Estate,482,482,Dubai Hills Estate,482,True,True
+typo_en,Damac Hils,523,523,DAMAC HILLS,523 449 505 451,True,True
+typo_en,Jumeirah Village Triangel,442,442,Jumeirah Village Triangle,442 441 318,True,True
+partial_en,marina,330,330,Dubai Marina,330,True,True
+partial_en,business bay,526,526,Business Bay,526 332,True,True
+partial_en,palm,410,432,Palm Deira,432 410 411,False,True
+partial_en,dubai hills,482,482,Dubai Hills Estate,482 523 449 505 330,True,True
+partial_en,downtown,390,390,DownTown Dubai,390 478,True,True
+official_ar,الخليج التجاري,526,526,الخليج التجاري,526,True,True
+official_ar,مرسى دبي,330,330,مرسى دبي,330 447,True,True
+official_ar,نخلة جميرا,410,410,نخلة جميرا,410 350 527 317 318,True,True
+official_ar,برج خليفة,390,390,برج خليفة,390,True,True
+official_ar,البرشاء جنوب الرابعة,441,441,البرشاء جنوب الرابعة,441 409 415 414 442,True,True
+everyday_ar,دبي مارينا,330,330,دبي مارينا,330,True,True
+everyday_ar,قرية جميرا الدائرية,441,441,قرية جميرا الدائرية,441 442 317 318 375,True,True
+everyday_ar,داون تاون دبي,390,390,داون تاون دبي,390,True,True
+everyday_ar,دبي هيلز,482,482,دبي هيلز استيت,482 523 330 447,True,True
+everyday_ar,دبي هاربر,330,330,دبي هاربر,330,True,True
+abbreviation,JVC,441,441,Jumeirah Village Circle,441,True,True
+abbreviation,JVT,442,442,Jumeirah Village Triangle,442,True,True
+abbreviation,JBR,330,330,Jumeriah Beach Residence  - JBR,330,True,True
+abbreviation,DSO,484,484,Silicon Oasis,484,True,True
