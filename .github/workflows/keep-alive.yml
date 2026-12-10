@@ -1,0 +1,26 @@
+name: Keep the Supabase project awake
+
+# Free Supabase projects pause after a week without database activity, and API requests
+# count as activity (https://supabase.com/docs/guides/platform/free-project-pausing).
+# One small read a day keeps the live demo up. GitHub turns scheduled workflows off
+# after 60 days without commits to a public repo; re-enable it from the Actions tab.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: vars.SUPABASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: >-
+          curl --fail-with-body -sS -X POST "$SUPABASE_URL/rest/v1/rpc/data_through"
+          -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d '{}'
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
