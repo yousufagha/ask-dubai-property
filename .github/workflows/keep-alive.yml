@@ -2,8 +2,9 @@ name: Keep the Supabase project awake
 
 # Free Supabase projects pause after a week without database activity, and API requests
 # count as activity (https://supabase.com/docs/guides/platform/free-project-pausing).
-# One small read a day keeps the live demo up. GitHub turns scheduled workflows off
-# after 60 days without commits to a public repo; re-enable it from the Actions tab.
+# One small read a day keeps the live demo up. In a public repo, GitHub turns scheduled
+# workflows off after 60 days with no repository activity, and in a fork they start off.
+# Turn it on from the Actions tab, or with `gh workflow enable keep-alive.yml`.
 
 on:
   schedule:
