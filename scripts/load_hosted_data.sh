@@ -5,8 +5,8 @@
 # Run ./scripts/load_full_data.sh and `npx supabase link` first.
 #
 # It needs no database password: the SQL goes through `supabase db query --remote`, which uses
-# your CLI login. That route refused a 6 MB request (HTTP 413) and took 2 MB, so the sales go in
-# 6,600 at a time. The area_names embeddings stay behind; the web app doesn't use them.
+# your CLI login. That route takes requests under 3 MiB, so the sales go in 6,600 at a time
+# (under 2 MB each). The area_names embeddings stay behind; the web app doesn't use them.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
