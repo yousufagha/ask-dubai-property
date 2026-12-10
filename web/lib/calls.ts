@@ -60,3 +60,13 @@ export function callSnippet(call: Call): string {
   const lines = Object.entries(call.args).map(([k, v]) => `  ${k}: ${JSON.stringify(v).replaceAll(",", ", ")},`);
   return `const { data, error } = await supabase.rpc("${call.fn}", {\n${lines.join("\n")}\n});`;
 }
+
+/** Several calls sent together, as the page does, named so the code runs if copied. */
+export function callsSnippet(calls: Call[], names: string[]): string {
+  if (calls.length === 1) return callSnippet(calls[0]);
+  const rpc = (c: Call) => {
+    const lines = Object.entries(c.args).map(([k, v]) => `    ${k}: ${JSON.stringify(v).replaceAll(",", ", ")},`);
+    return `  supabase.rpc("${c.fn}", {\n${lines.join("\n")}\n  }),`;
+  };
+  return `const [${names.join(", ")}] = await Promise.all([\n${calls.map(rpc).join("\n")}\n]);`;
+}

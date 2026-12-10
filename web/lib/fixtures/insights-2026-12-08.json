@@ -1,0 +1,663 @@
+{
+ "dataThrough": "2026-12-08",
+ "offPlan": [
+  {
+   "period": "2023-01-01",
+   "sales": 15210,
+   "median_price_aed": 1450000.0,
+   "median_price_per_sqm": 15913.21,
+   "median_price_per_sqft": 1478.39
+  },
+  {
+   "period": "2023-04-01",
+   "sales": 13927,
+   "median_price_aed": 1530000.0,
+   "median_price_per_sqm": 17617.59,
+   "median_price_per_sqft": 1636.73
+  },
+  {
+   "period": "2023-07-01",
+   "sales": 18951,
+   "median_price_aed": 1574000.0,
+   "median_price_per_sqm": 18548.89,
+   "median_price_per_sqft": 1723.25
+  },
+  {
+   "period": "2023-10-01",
+   "sales": 16835,
+   "median_price_aed": 1571888.0,
+   "median_price_per_sqm": 18513.24,
+   "median_price_per_sqft": 1719.94
+  },
+  {
+   "period": "2024-01-01",
+   "sales": 18966,
+   "median_price_aed": 1440822.5,
+   "median_price_per_sqm": 18700.52,
+   "median_price_per_sqft": 1737.33
+  },
+  {
+   "period": "2024-04-01",
+   "sales": 24664,
+   "median_price_aed": 1425838.5,
+   "median_price_per_sqm": 18504.38,
+   "median_price_per_sqft": 1719.11
+  },
+  {
+   "period": "2024-07-01",
+   "sales": 30596,
+   "median_price_aed": 1642418.5,
+   "median_price_per_sqm": 18075.26,
+   "median_price_per_sqft": 1679.25
+  },
+  {
+   "period": "2024-10-01",
+   "sales": 30424,
+   "median_price_aed": 1422000.0,
+   "median_price_per_sqm": 17920.67,
+   "median_price_per_sqft": 1664.88
+  },
+  {
+   "period": "2025-01-01",
+   "sales": 24690,
+   "median_price_aed": 1550000.0,
+   "median_price_per_sqm": 18375.67,
+   "median_price_per_sqft": 1707.16
+  },
+  {
+   "period": "2025-04-01",
+   "sales": 29296,
+   "median_price_aed": 1395213.0,
+   "median_price_per_sqm": 19313.52,
+   "median_price_per_sqft": 1794.28
+  },
+  {
+   "period": "2025-07-01",
+   "sales": 38715,
+   "median_price_aed": 1357000.0,
+   "median_price_per_sqm": 19868.64,
+   "median_price_per_sqft": 1845.86
+  },
+  {
+   "period": "2025-10-01",
+   "sales": 37690,
+   "median_price_aed": 1435498.5,
+   "median_price_per_sqm": 19853.26,
+   "median_price_per_sqft": 1844.43
+  },
+  {
+   "period": "2026-01-01",
+   "sales": 29518,
+   "median_price_aed": 1652790.5,
+   "median_price_per_sqm": 19723.58,
+   "median_price_per_sqft": 1832.38
+  },
+  {
+   "period": "2026-04-01",
+   "sales": 25134,
+   "median_price_aed": 1281766.0,
+   "median_price_per_sqm": 19134.53,
+   "median_price_per_sqft": 1777.66
+  },
+  {
+   "period": "2026-07-01",
+   "sales": 23371,
+   "median_price_aed": 1118400.0,
+   "median_price_per_sqm": 18776.4,
+   "median_price_per_sqft": 1744.38
+  },
+  {
+   "period": "2026-10-01",
+   "sales": 12991,
+   "median_price_aed": 1233828.0,
+   "median_price_per_sqm": 19348.4,
+   "median_price_per_sqft": 1797.53
+  }
+ ],
+ "ready": [
+  {
+   "period": "2023-01-01",
+   "sales": 9378,
+   "median_price_aed": 1275000.0,
+   "median_price_per_sqm": 11809.42,
+   "median_price_per_sqft": 1097.13
+  },
+  {
+   "period": "2023-04-01",
+   "sales": 10315,
+   "median_price_aed": 1350000.0,
+   "median_price_per_sqm": 12120.89,
+   "median_price_per_sqft": 1126.07
+  },
+  {
+   "period": "2023-07-01",
+   "sales": 10021,
+   "median_price_aed": 1250000.0,
+   "median_price_per_sqm": 11978.1,
+   "median_price_per_sqft": 1112.8
+  },
+  {
+   "period": "2023-10-01",
+   "sales": 10935,
+   "median_price_aed": 1300000.0,
+   "median_price_per_sqm": 12747.25,
+   "median_price_per_sqft": 1184.26
+  },
+  {
+   "period": "2024-01-01",
+   "sales": 11040,
+   "median_price_aed": 1312944.0,
+   "median_price_per_sqm": 13308.63,
+   "median_price_per_sqft": 1236.41
+  },
+  {
+   "period": "2024-04-01",
+   "sales": 11021,
+   "median_price_aed": 1363888.0,
+   "median_price_per_sqm": 13339.99,
+   "median_price_per_sqft": 1239.33
+  },
+  {
+   "period": "2024-07-01",
+   "sales": 12074,
+   "median_price_aed": 1238900.0,
+   "median_price_per_sqm": 13128.32,
+   "median_price_per_sqft": 1219.66
+  },
+  {
+   "period": "2024-10-01",
+   "sales": 12264,
+   "median_price_aed": 1250000.0,
+   "median_price_per_sqm": 14135.35,
+   "median_price_per_sqft": 1313.22
+  },
+  {
+   "period": "2025-01-01",
+   "sales": 11423,
+   "median_price_aed": 1315000.0,
+   "median_price_per_sqm": 14800.98,
+   "median_price_per_sqft": 1375.06
+  },
+  {
+   "period": "2025-04-01",
+   "sales": 12487,
+   "median_price_aed": 1325000.0,
+   "median_price_per_sqm": 15061.05,
+   "median_price_per_sqft": 1399.22
+  },
+  {
+   "period": "2025-07-01",
+   "sales": 11338,
+   "median_price_aed": 1250000.0,
+   "median_price_per_sqm": 14583.4,
+   "median_price_per_sqft": 1354.84
+  },
+  {
+   "period": "2025-10-01",
+   "sales": 12535,
+   "median_price_aed": 1265123.0,
+   "median_price_per_sqm": 15374.6,
+   "median_price_per_sqft": 1428.35
+  },
+  {
+   "period": "2026-01-01",
+   "sales": 10324,
+   "median_price_aed": 1350000.0,
+   "median_price_per_sqm": 15898.39,
+   "median_price_per_sqft": 1477.01
+  },
+  {
+   "period": "2026-04-01",
+   "sales": 7014,
+   "median_price_aed": 1341971.5,
+   "median_price_per_sqm": 15441.03,
+   "median_price_per_sqft": 1434.52
+  },
+  {
+   "period": "2026-07-01",
+   "sales": 8233,
+   "median_price_aed": 1400000.0,
+   "median_price_per_sqm": 15243.61,
+   "median_price_per_sqft": 1416.18
+  },
+  {
+   "period": "2026-10-01",
+   "sales": 6626,
+   "median_price_aed": 1355124.5,
+   "median_price_per_sqm": 15546.5,
+   "median_price_per_sqft": 1444.32
+  }
+ ],
+ "readyApartments": [
+  {
+   "period": "2023-01-01",
+   "sales": 8154,
+   "median_price_aed": 1075000.0,
+   "median_price_per_sqm": 12397.17,
+   "median_price_per_sqft": 1151.73
+  },
+  {
+   "period": "2023-04-01",
+   "sales": 8849,
+   "median_price_aed": 1125000.0,
+   "median_price_per_sqm": 12665.52,
+   "median_price_per_sqft": 1176.67
+  },
+  {
+   "period": "2023-07-01",
+   "sales": 8408,
+   "median_price_aed": 1000000.0,
+   "median_price_per_sqm": 12224.55,
+   "median_price_per_sqft": 1135.7
+  },
+  {
+   "period": "2023-10-01",
+   "sales": 9250,
+   "median_price_aed": 1070000.0,
+   "median_price_per_sqm": 13106.83,
+   "median_price_per_sqft": 1217.66
+  },
+  {
+   "period": "2024-01-01",
+   "sales": 9507,
+   "median_price_aed": 1100000.0,
+   "median_price_per_sqm": 13659.29,
+   "median_price_per_sqft": 1268.99
+  },
+  {
+   "period": "2024-04-01",
+   "sales": 9427,
+   "median_price_aed": 1135000.0,
+   "median_price_per_sqm": 13601.04,
+   "median_price_per_sqft": 1263.58
+  },
+  {
+   "period": "2024-07-01",
+   "sales": 10392,
+   "median_price_aed": 1014660.0,
+   "median_price_per_sqm": 13118.29,
+   "median_price_per_sqft": 1218.73
+  },
+  {
+   "period": "2024-10-01",
+   "sales": 10678,
+   "median_price_aed": 1085000.0,
+   "median_price_per_sqm": 14207.17,
+   "median_price_per_sqft": 1319.89
+  },
+  {
+   "period": "2025-01-01",
+   "sales": 9863,
+   "median_price_aed": 1125000.0,
+   "median_price_per_sqm": 14841.78,
+   "median_price_per_sqft": 1378.85
+  },
+  {
+   "period": "2025-04-01",
+   "sales": 10963,
+   "median_price_aed": 1150000.0,
+   "median_price_per_sqm": 15094.03,
+   "median_price_per_sqft": 1402.28
+  },
+  {
+   "period": "2025-07-01",
+   "sales": 9744,
+   "median_price_aed": 1092005.0,
+   "median_price_per_sqm": 14531.36,
+   "median_price_per_sqft": 1350.01
+  },
+  {
+   "period": "2025-10-01",
+   "sales": 10911,
+   "median_price_aed": 1100000.0,
+   "median_price_per_sqm": 15290.52,
+   "median_price_per_sqft": 1420.54
+  },
+  {
+   "period": "2026-01-01",
+   "sales": 8926,
+   "median_price_aed": 1170000.0,
+   "median_price_per_sqm": 15859.8,
+   "median_price_per_sqft": 1473.42
+  },
+  {
+   "period": "2026-04-01",
+   "sales": 6078,
+   "median_price_aed": 1175000.0,
+   "median_price_per_sqm": 15414.81,
+   "median_price_per_sqft": 1432.08
+  },
+  {
+   "period": "2026-07-01",
+   "sales": 7094,
+   "median_price_aed": 1200000.0,
+   "median_price_per_sqm": 15209.3,
+   "median_price_per_sqft": 1412.99
+  },
+  {
+   "period": "2026-10-01",
+   "sales": 5753,
+   "median_price_aed": 1200000.0,
+   "median_price_per_sqm": 15503.88,
+   "median_price_per_sqft": 1440.36
+  }
+ ],
+ "readyVillas": [
+  {
+   "period": "2023-01-01",
+   "sales": 1224,
+   "median_price_aed": 2800000.0,
+   "median_price_per_sqm": 9472.39,
+   "median_price_per_sqft": 880.01
+  },
+  {
+   "period": "2023-04-01",
+   "sales": 1466,
+   "median_price_aed": 2970000.0,
+   "median_price_per_sqm": 10285.44,
+   "median_price_per_sqft": 955.55
+  },
+  {
+   "period": "2023-07-01",
+   "sales": 1613,
+   "median_price_aed": 3050000.0,
+   "median_price_per_sqm": 10895.81,
+   "median_price_per_sqft": 1012.25
+  },
+  {
+   "period": "2023-10-01",
+   "sales": 1685,
+   "median_price_aed": 2900000.0,
+   "median_price_per_sqm": 11289.28,
+   "median_price_per_sqft": 1048.81
+  },
+  {
+   "period": "2024-01-01",
+   "sales": 1533,
+   "median_price_aed": 3030000.0,
+   "median_price_per_sqm": 12068.97,
+   "median_price_per_sqft": 1121.24
+  },
+  {
+   "period": "2024-04-01",
+   "sales": 1594,
+   "median_price_aed": 3175000.0,
+   "median_price_per_sqm": 12603.98,
+   "median_price_per_sqft": 1170.95
+  },
+  {
+   "period": "2024-07-01",
+   "sales": 1682,
+   "median_price_aed": 3350000.0,
+   "median_price_per_sqm": 13198.47,
+   "median_price_per_sqft": 1226.18
+  },
+  {
+   "period": "2024-10-01",
+   "sales": 1586,
+   "median_price_aed": 3500000.0,
+   "median_price_per_sqm": 13902.49,
+   "median_price_per_sqft": 1291.58
+  },
+  {
+   "period": "2025-01-01",
+   "sales": 1560,
+   "median_price_aed": 3545500.0,
+   "median_price_per_sqm": 14561.26,
+   "median_price_per_sqft": 1352.79
+  },
+  {
+   "period": "2025-04-01",
+   "sales": 1524,
+   "median_price_aed": 3650000.0,
+   "median_price_per_sqm": 14760.07,
+   "median_price_per_sqft": 1371.25
+  },
+  {
+   "period": "2025-07-01",
+   "sales": 1594,
+   "median_price_aed": 3505000.0,
+   "median_price_per_sqm": 14894.36,
+   "median_price_per_sqft": 1383.73
+  },
+  {
+   "period": "2025-10-01",
+   "sales": 1624,
+   "median_price_aed": 3700000.0,
+   "median_price_per_sqm": 15804.6,
+   "median_price_per_sqft": 1468.3
+  },
+  {
+   "period": "2026-01-01",
+   "sales": 1398,
+   "median_price_aed": 3900000.0,
+   "median_price_per_sqm": 16082.99,
+   "median_price_per_sqft": 1494.16
+  },
+  {
+   "period": "2026-04-01",
+   "sales": 936,
+   "median_price_aed": 3800000.0,
+   "median_price_per_sqm": 15509.94,
+   "median_price_per_sqft": 1440.92
+  },
+  {
+   "period": "2026-07-01",
+   "sales": 1139,
+   "median_price_aed": 3675000.0,
+   "median_price_per_sqm": 15434.0,
+   "median_price_per_sqft": 1433.87
+  },
+  {
+   "period": "2026-10-01",
+   "sales": 873,
+   "median_price_aed": 3700000.0,
+   "median_price_per_sqm": 15765.55,
+   "median_price_per_sqft": 1464.67
+  }
+ ],
+ "topAreas": [
+  {
+   "rank": 1,
+   "area_id": 462,
+   "area_name_en": "Madinat Al Mataar",
+   "area_name_ar": "مدينة المطار",
+   "sales": 15374,
+   "median_price_aed": 993000.0,
+   "median_price_per_sqm": 17789.72,
+   "median_price_per_sqft": 1652.72,
+   "off_plan_share": 0.9325
+  },
+  {
+   "rank": 2,
+   "area_id": 441,
+   "area_name_en": "Al Barsha South Fourth",
+   "area_name_ar": "البرشاء جنوب الرابعة",
+   "sales": 10106,
+   "median_price_aed": 1021306.5,
+   "median_price_per_sqm": 15877.6,
+   "median_price_per_sqft": 1475.08,
+   "off_plan_share": 0.5937
+  },
+  {
+   "rank": 3,
+   "area_id": 465,
+   "area_name_en": "Wadi Al Safa 3",
+   "area_name_ar": "وادي الصفا 3",
+   "sales": 7822,
+   "median_price_aed": 839275.0,
+   "median_price_per_sqm": 16145.8,
+   "median_price_per_sqft": 1499.99,
+   "off_plan_share": 0.8366
+  },
+  {
+   "rank": 4,
+   "area_id": 467,
+   "area_name_en": "Wadi Al Safa 5",
+   "area_name_ar": "وادي الصفا 5",
+   "sales": 7480,
+   "median_price_aed": 971973.5,
+   "median_price_per_sqm": 15676.06,
+   "median_price_per_sqft": 1456.35,
+   "off_plan_share": 0.8606
+  },
+  {
+   "rank": 5,
+   "area_id": 445,
+   "area_name_en": "Jabal Ali First",
+   "area_name_ar": "جبل علي الأولى",
+   "sales": 5876,
+   "median_price_aed": 1522000.0,
+   "median_price_per_sqm": 16509.83,
+   "median_price_per_sqft": 1533.81,
+   "off_plan_share": 0.6991
+  },
+  {
+   "rank": 6,
+   "area_id": 526,
+   "area_name_en": "Business Bay",
+   "area_name_ar": "الخليج التجارى",
+   "sales": 4964,
+   "median_price_aed": 2050000.0,
+   "median_price_per_sqm": 25956.51,
+   "median_price_per_sqft": 2411.44,
+   "off_plan_share": 0.5351
+  },
+  {
+   "rank": 7,
+   "area_id": 506,
+   "area_name_en": "Al Yelayiss 1",
+   "area_name_ar": "اليلايس 1",
+   "sales": 3955,
+   "median_price_aed": 2903000.0,
+   "median_price_per_sqm": 19611.11,
+   "median_price_per_sqft": 1821.93,
+   "off_plan_share": 0.9474
+  },
+  {
+   "rank": 8,
+   "area_id": 432,
+   "area_name_en": "Palm Deira",
+   "area_name_ar": "نخلة ديرة",
+   "sales": 3951,
+   "median_price_aed": 2850000.0,
+   "median_price_per_sqm": 29770.63,
+   "median_price_per_sqft": 2765.78,
+   "off_plan_share": 0.9937
+  }
+ ],
+ "dearest": [
+  {
+   "rank": 1,
+   "area_id": 317,
+   "area_name_en": "Jumeirah First",
+   "area_name_ar": "جميرا الاولى",
+   "sales": 230,
+   "median_price_aed": 8085000.0,
+   "median_price_per_sqm": 41795.15,
+   "median_price_per_sqft": 3882.9,
+   "off_plan_share": 0.3957
+  },
+  {
+   "rank": 2,
+   "area_id": 410,
+   "area_name_en": "Palm Jumeirah",
+   "area_name_ar": "نخلة جميرا",
+   "sales": 943,
+   "median_price_aed": 5800000.0,
+   "median_price_per_sqm": 37869.06,
+   "median_price_per_sqft": 3518.15,
+   "off_plan_share": 0.3309
+  },
+  {
+   "rank": 3,
+   "area_id": 341,
+   "area_name_en": "Trade Center First",
+   "area_name_ar": "المركز التجارى الاولى",
+   "sales": 121,
+   "median_price_aed": 3293000.0,
+   "median_price_per_sqm": 37837.32,
+   "median_price_per_sqft": 3515.2,
+   "off_plan_share": 0.9917
+  },
+  {
+   "rank": 4,
+   "area_id": 411,
+   "area_name_en": "Palm Jabal Ali",
+   "area_name_ar": "نخلة جبل علي",
+   "sales": 426,
+   "median_price_aed": 4394000.0,
+   "median_price_per_sqm": 37807.96,
+   "median_price_per_sqft": 3512.47,
+   "off_plan_share": 1.0
+  },
+  {
+   "rank": 5,
+   "area_id": 335,
+   "area_name_en": "Nad Al Shiba First",
+   "area_name_ar": "ند الشبا الاولى",
+   "sales": 2473,
+   "median_price_aed": 1428000.0,
+   "median_price_per_sqm": 37132.75,
+   "median_price_per_sqft": 3449.75,
+   "off_plan_share": 0.9175
+  }
+ ],
+ "cheapest": [
+  {
+   "rank": 1,
+   "area_id": 343,
+   "area_name_en": "Al Warsan First",
+   "area_name_ar": "ورسان الاولى",
+   "sales": 1854,
+   "median_price_aed": 500000.0,
+   "median_price_per_sqm": 8035.82,
+   "median_price_per_sqft": 746.55,
+   "off_plan_share": 0.3549
+  },
+  {
+   "rank": 2,
+   "area_id": 348,
+   "area_name_en": "Al Goze Fourth",
+   "area_name_ar": "القوز الرابعه",
+   "sales": 102,
+   "median_price_aed": 900000.0,
+   "median_price_per_sqm": 9934.28,
+   "median_price_per_sqft": 922.92,
+   "off_plan_share": 0.0
+  },
+  {
+   "rank": 3,
+   "area_id": 483,
+   "area_name_en": "Warsan Fourth",
+   "area_name_ar": "ورسان الرابعة",
+   "sales": 1468,
+   "median_price_aed": 787537.0,
+   "median_price_per_sqm": 12641.76,
+   "median_price_per_sqft": 1174.46,
+   "off_plan_share": 0.7418
+  },
+  {
+   "rank": 4,
+   "area_id": 505,
+   "area_name_en": "Madinat Hind 4",
+   "area_name_ar": "مدينة هند 4",
+   "sales": 119,
+   "median_price_aed": 710000.0,
+   "median_price_per_sqm": 12747.04,
+   "median_price_per_sqft": 1184.24,
+   "off_plan_share": 0.5042
+  },
+  {
+   "rank": 5,
+   "area_id": 232,
+   "area_name_en": "Mirdif",
+   "area_name_ar": "مردف",
+   "sales": 144,
+   "median_price_aed": 2054766.5,
+   "median_price_per_sqm": 12759.3,
+   "median_price_per_sqft": 1185.38,
+   "off_plan_share": 0.3403
+  }
+ ]
+}
