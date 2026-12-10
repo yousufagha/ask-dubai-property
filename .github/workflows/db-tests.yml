@@ -1,0 +1,26 @@
+name: Database tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  db-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # The Supabase CLI version is pinned by package-lock.json, the same one used locally.
+      - run: npm ci
+      # Starts Postgres, applies supabase/migrations and loads supabase/seed.sql (2,000 sample sales).
+      - run: npx supabase db start
+      - run: npx supabase test db
